@@ -1,0 +1,23 @@
+<launch>
+  <node pkg="shape_classifier_ros"
+        type="shape_classifier_node.py"
+        name="shape_classifier"
+        output="screen">
+
+    <!-- где лежат модели -->
+    <param name="model_dir"   value="/home/you/models" />
+
+    <!-- какое имя чекпоинта .pt использовать (без .pt) -->
+    <param name="model_name"  value="shape_classifier_v2_ft" />
+
+    <!-- устройство: cpu или cuda:0 -->
+    <param name="device"      value="cpu" />
+
+    <!-- откуда брать картинку -->
+    <param name="image_topic" value="/camera/color/image_raw" />
+
+    <!-- порог уверенности -->
+    <param name="conf_threshold" value="0.5" />
+  </node>
+</launch>
+
